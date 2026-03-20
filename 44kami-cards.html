@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>44柱の神さまカード一覧</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Hiragino Kaku Gothic ProN','Hiragino Sans','Noto Sans JP',sans-serif;background:#fafaf8;color:#1a1a18;padding:1.5rem;font-size:14px;line-height:1.7;}
+input[type=text]{width:100%;padding:8px 12px;font-size:14px;border:1px solid #d8d6cd;border-radius:8px;background:#fff;color:#1a1a18;font-family:inherit;margin-bottom:8px;outline:none;}
+input[type=text]:focus{border-color:#888780;}
+select{font-size:12px;padding:4px 8px;border:1px solid #d8d6cd;border-radius:6px;background:#fff;color:#1a1a18;font-family:inherit;}
+.ctrl{display:flex;flex-direction:column;gap:8px;margin-bottom:1rem;}
+.row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.lbl{font-size:12px;color:#888780;white-space:nowrap;min-width:68px;}
+.pill{cursor:pointer;padding:4px 11px;font-size:12px;border:1px solid #d8d6cd;border-radius:9999px;background:transparent;color:#5f5e5a;font-family:inherit;}
+.pill.on{background:#f1efe8;color:#1a1a18;border-color:#888780;font-weight:500;}
+.cnt{font-size:12px;color:#888780;margin-bottom:0.75rem;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;}
+.card{background:#fff;border:1px solid #e8e6de;border-radius:10px;padding:0.875rem 1rem;transition:border-color 0.15s;}
+.card:hover{border-color:#b4b2a9;}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.num{font-size:11px;color:#b4b2a9;}
+.bgs{display:flex;gap:4px;}
+.bg{font-size:11px;padding:2px 7px;font-weight:500;}
+.r-ten{border-radius:6px;background:#e6f1fb;color:#185fa5;border:1px solid #b5d4f4;}
+.r-chi{border-radius:6px;background:#eaf3de;color:#3b6d11;border:1px solid #c0dd97;}
+.e-ki{border-radius:9999px;background:#eaf3de;color:#3b6d11;border:1px solid #c0dd97;}
+.e-su{border-radius:9999px;background:#e6f1fb;color:#185fa5;border:1px solid #b5d4f4;}
+.e-hi{border-radius:9999px;background:#fcebeb;color:#a32d2d;border:1px solid #f7c1c1;}
+.e-kn{border-radius:9999px;background:#faeeda;color:#854f0b;border:1px solid #fac775;}
+.e-do{border-radius:9999px;background:#f1efe8;color:#5f5e5a;border:1px solid #d3d1c7;}
+.name{font-size:15px;font-weight:500;color:#1a1a18;line-height:1.4;margin-bottom:2px;}
+.yomi{font-size:11px;color:#b4b2a9;margin-bottom:8px;}
+.divider{height:1px;background:#f1efe8;margin-bottom:8px;}
+.theme{font-size:14px;font-weight:500;color:#1a1a18;margin-bottom:2px;}
+.cat{font-size:11px;color:#888780;margin-bottom:8px;}
+.kws{display:flex;flex-wrap:wrap;gap:3px;}
+.kw{font-size:11px;padding:2px 6px;border-radius:4px;background:#f1efe8;color:#888780;border:1px solid #e8e6de;}
+.empty{grid-column:1/-1;text-align:center;padding:2.5rem;color:#888780;font-size:14px;}
+h2{font-size:16px;font-weight:500;color:#1a1a18;margin-bottom:1rem;}
+</style>
+</head>
+<body>
+<h2>44柱の神さまカード一覧</h2>
+<input type="text" id="q" placeholder="名前・よみがな・キーワードで検索…">
+<div class="ctrl">
+  <div class="row">
+    <span class="lbl">世界</span>
+    <button class="pill on" data-g="realm" data-v="all">すべて</button>
+    <button class="pill" data-g="realm" data-v="天">天つ神</button>
+    <button class="pill" data-g="realm" data-v="地">国つ神</button>
+  </div>
+  <div class="row">
+    <span class="lbl">五行</span>
+    <button class="pill on" data-g="el" data-v="all">すべて</button>
+    <button class="pill" data-g="el" data-v="木">木</button>
+    <button class="pill" data-g="el" data-v="水">水</button>
+    <button class="pill" data-g="el" data-v="火">火</button>
+    <button class="pill" data-g="el" data-v="金">金</button>
+    <button class="pill" data-g="el" data-v="土">土</button>
+  </div>
+  <div class="row">
+    <span class="lbl">ご神徳</span>
+    <select id="cat">
+      <option value="all">すべてのカテゴリ</option>
+      <option value="創造・根源系">創造・根源系</option>
+      <option value="浄化・再生">浄化・再生</option>
+      <option value="静寂・内観・霊性">静寂・内観・霊性</option>
+      <option value="守護・大地">守護・大地</option>
+      <option value="情熱・変革">情熱・変革</option>
+      <option value="水・風・流れ">水・風・流れ</option>
+      <option value="調和・繋がり">調和・繋がり</option>
+      <option value="知恵・判断">知恵・判断</option>
+      <option value="命を生む・育む">命を生む・育む</option>
+      <option value="試練突破">試練突破</option>
+      <option value="創造実現・具現化">創造実現・具現化</option>
+    </select>
+  </div>
+</div>
+<div class="cnt" id="cnt"></div>
+<div class="grid" id="grid"></div>
+<script>
+const D=[
+{id:1,name:"天之御中主神",y:"あめのみなかぬしのかみ",theme:"潜在力・俯瞰",realm:"天",el:"木",cat:"創造・根源系",kws:["根源","全体性","統合","超越","可能性","無限","宇宙的視野"]},
+{id:2,name:"高御産巣日神・神産巣日神",y:"たかみむすひのかみ・かみむすひのかみ",theme:"陰陽・創造",realm:"天",el:"木",cat:"創造・根源系",kws:["生成","結び","対極","バランス","誕生","産み出す力"]},
+{id:3,name:"天之常立神",y:"あめのとこたちのかみ",theme:"基盤・不動",realm:"天",el:"木",cat:"創造・根源系",kws:["天の柱","永続","安定","揺るぎない","確立","不変"]},
+{id:4,name:"国之常立神",y:"くにのとこたちのかみ",theme:"始動・秩序",realm:"天",el:"木",cat:"創造・根源系",kws:["法則","組織化","構築","体系","規律","形成"]},
+{id:5,name:"伊邪那岐命",y:"いざなぎのみこと",theme:"決断力・禊ぎ",realm:"天",el:"水",cat:"浄化・再生",kws:["浄化","父性","再生","勇断","行動力","リセット"]},
+{id:6,name:"伊邪那美命",y:"いざなみのみこと",theme:"変容・境界",realm:"天",el:"水",cat:"静寂・内観・霊性",kws:["母性","生と死","受容","異界","包容力","境界"]},
+{id:7,name:"水蛭子",y:"ひるこ",theme:"流転・再挑戦",realm:"地",el:"水",cat:"浄化・再生",kws:["未完成","やり直し","手放し","再出発","柔軟性","再定義"]},
+{id:8,name:"大屋毘古神",y:"おおやびこのかみ",theme:"種・救い",realm:"地",el:"木",cat:"守護・大地",kws:["建築","庇護","住まい","安全","保護","守り"]},
+{id:9,name:"大山津見神",y:"おおやまつみのかみ",theme:"継承・統括",realm:"地",el:"土",cat:"守護・大地",kws:["山岳","自然の力","包容","大地の恵み","多様性管理"]},
+{id:10,name:"火之迦具土神",y:"ひのかぐつちのかみ",theme:"情熱・変革",realm:"地",el:"火",cat:"情熱・変革",kws:["破壊と創造","熱","激情","燃焼","転機","浄化の炎"]},
+{id:11,name:"金山毘古神",y:"かなやまびこのかみ",theme:"発掘・金",realm:"地",el:"金",cat:"情熱・変革",kws:["鉱物","金属","採掘","価値の発見","宝","精錬"]},
+{id:12,name:"泣沢女神",y:"なきさわめのかみ",theme:"悲しみ・癒し",realm:"地",el:"水",cat:"浄化・再生",kws:["慈しみ","癒し","涙","共感","感情の浄化","寄り添い"]},
+{id:13,name:"弥都波能売神",y:"みずはのめのかみ",theme:"瑞々しさ・浄化",realm:"地",el:"水",cat:"浄化・再生",kws:["瑞々しさ","浄化","水","清流","潤い","リフレッシュ"]},
+{id:14,name:"豊受毘売神",y:"とようけびめのかみ",theme:"恵み・はぐくみ",realm:"地",el:"土",cat:"命を生む・育む",kws:["食物","養育","供給","豊穣","日々の糧","実り"]},
+{id:15,name:"建御雷之男神",y:"たけみかづちのかみ",theme:"正義・勝利",realm:"天",el:"金",cat:"創造実現・具現化",kws:["雷","武力","断行","威厳","剣","勝利","交渉力"]},
+{id:16,name:"高淤加美神・闇淤加美神",y:"たかおかみのかみ・くらおかみのかみ",theme:"生命力・循環",realm:"地",el:"水",cat:"水・風・流れ",kws:["生命力","循環","龍神","水源","恵みの雨","成長"]},
+{id:17,name:"住吉三神",y:"すみよしさんしん",theme:"船出・推進力",realm:"天",el:"木",cat:"調和・繋がり",kws:["船出","推進力","航海","安全な旅","清め祓い","冒険"]},
+{id:18,name:"天照大御神",y:"あまてらすおおみかみ",theme:"輝き・指導力",realm:"天",el:"火",cat:"情熱・変革",kws:["太陽","照らす","統治","慈愛","希望","君臨","復活"]},
+{id:19,name:"月読命",y:"つきよみのみこと",theme:"静けさ・直観力",realm:"天",el:"水",cat:"静寂・内観・霊性",kws:["静けさ","直観","月","内省","神秘性","リズム","冷静さ"]},
+{id:20,name:"須佐之男命",y:"すさのおのみこと",theme:"破壊・英雄",realm:"天",el:"火",cat:"試練突破",kws:["嵐","反逆","勇敢","変革者","激情","変化を促す力"]},
+{id:21,name:"志那都比古神",y:"しなつひこのかみ",theme:"流れ・流転",realm:"地",el:"水",cat:"水・風・流れ",kws:["風","変化","伝達","移ろい","風通し","方向転換"]},
+{id:22,name:"市寸島比売命",y:"いちきしまひめのみこと",theme:"美しさ・感性",realm:"天",el:"水",cat:"調和・繋がり",kws:["芸術","優雅","魅力","調和の美","洗練","才能","表現力"]},
+{id:23,name:"大国主神",y:"おおくにぬしのかみ",theme:"繁栄・試練",realm:"地",el:"土",cat:"試練突破",kws:["国造り","縁結び","苦難を超える力","開拓","信頼","統括"]},
+{id:24,name:"少名毘古那神",y:"すくなひこなのかみ",theme:"健康・援助",realm:"天",el:"土",cat:"知恵・判断",kws:["健康","援助","医療","協働","知恵","治癒","温泉"]},
+{id:25,name:"久延毘古",y:"くえびこ",theme:"知識・観察力",realm:"地",el:"土",cat:"知恵・判断",kws:["情報","見守る","博識","全てを知る","学問","記録"]},
+{id:26,name:"事代主神",y:"ことしろぬしのかみ",theme:"言葉・約束",realm:"地",el:"金",cat:"創造実現・具現化",kws:["託宣","契約","言語化","宣言","合意","誠実","商売"]},
+{id:27,name:"建御名方神",y:"たけみなかたのかみ",theme:"勇気・挑戦",realm:"地",el:"火",cat:"試練突破",kws:["抵抗","武勇","不屈","闘争心","信念","敢闘"]},
+{id:28,name:"思金神",y:"おもいかねのかみ",theme:"叡知・判断力",realm:"天",el:"金",cat:"知恵・判断",kws:["知恵","思慮","集合知","相談役","問題解決","熟慮"]},
+{id:29,name:"布刀玉命",y:"ふとだまのみこと",theme:"祈り・調整",realm:"天",el:"土",cat:"創造実現・具現化",kws:["神事","祭祀","仲介","儀礼","調和の祈り","奉仕"]},
+{id:30,name:"天手力男神",y:"あめのたじからおのかみ",theme:"力・突破口",realm:"天",el:"火",cat:"創造実現・具現化",kws:["豪力","行動力","解放","突破","実行","扉を開く"]},
+{id:31,name:"邇邇芸命",y:"ににぎのみこと",theme:"天命・責任感",realm:"天",el:"木",cat:"創造実現・具現化",kws:["降臨","使命","受け継ぐ","覚悟","天孫","稲穂","継承"]},
+{id:32,name:"猿田毘古神",y:"さるたひこのかみ",theme:"道開き・導き",realm:"地",el:"木",cat:"創造実現・具現化",kws:["先導","案内","道標","方向指示","誘導","ガイド"]},
+{id:33,name:"木花之佐久夜毘売",y:"このはなさくやびめ",theme:"開花・情熱",realm:"地",el:"火",cat:"命を生む・育む",kws:["美","桜","燃える愛","誓い","潔さ","華やぎ","富士山"]},
+{id:34,name:"石長比売",y:"いわながひめ",theme:"永遠・忍耐",realm:"地",el:"土",cat:"守護・大地",kws:["不変","持久力","堅固さ","耐久","長期的価値","時を超える"]},
+{id:35,name:"塩椎神",y:"しおつちのかみ",theme:"助言・情報力",realm:"地",el:"金",cat:"調和・繋がり",kws:["海の知恵","導きの言葉","経験","老賢者","示唆","相談相手"]},
+{id:36,name:"豊玉毘売",y:"とよたまひめ",theme:"愛情・母性",realm:"地",el:"水",cat:"命を生む・育む",kws:["犠牲的愛","出産","変身","深海の美","献身","龍宮"]},
+{id:37,name:"大山咋神",y:"おおやまくいのかみ",theme:"守護・射抜く",realm:"地",el:"火",cat:"守護・大地",kws:["山の主","地域守護","霊山の力","標的を定める","結界"]},
+{id:38,name:"宇迦之御魂神",y:"うかのみたまのかみ",theme:"豊かさ・感謝",realm:"地",el:"土",cat:"調和・繋がり",kws:["五穀","商売繁盛","実り","食の恵み","富","繁栄の基"]},
+{id:39,name:"玉祖命",y:"たまのおやのみこと",theme:"魂・磨く",realm:"天",el:"金",cat:"知恵・判断",kws:["勾玉","工芸","精錬","技巧","魂","職人","神宝"]},
+{id:40,name:"菊理媛神",y:"くくりひめのかみ",theme:"繋ぐ・和解",realm:"地",el:"金",cat:"調和・繋がり",kws:["仲裁","縁","調停","関係修復","対話","橋渡し"]},
+{id:41,name:"邇芸速日命",y:"にぎはやひのみこと",theme:"先駆者・実行力",realm:"天",el:"火",cat:"創造実現・具現化",kws:["先行降臨","速やかな行動","先見性","開拓","迅速","技術"]},
+{id:42,name:"一言主神",y:"ひとことぬしのかみ",theme:"言霊・影響力",realm:"地",el:"金",cat:"創造実現・具現化",kws:["一言の力","断言","言葉の重み","確信","効果","威厳"]},
+{id:43,name:"天津甕星",y:"あまつみかぼしのかみ",theme:"葛藤・抵抗",realm:"天",el:"火",cat:"情熱・変革",kws:["星神","反逆","独立性","不服従","夜空","信念"]},
+{id:44,name:"産土神",y:"うぶすながみ",theme:"安心・繋がり",realm:"地",el:"土",cat:"調和・繋がり",kws:["生まれた土地","郷土","根","帰属意識","ふるさと","ルーツ"]}
+];
+const RC={天:"r-ten",地:"r-chi"};
+const EC={木:"e-ki",水:"e-su",火:"e-hi",金:"e-kn",土:"e-do"};
+let S={realm:"all",el:"all",cat:"all",q:""};
+function filt(){
+  return D.filter(d=>{
+    if(S.realm!=="all"&&d.realm!==S.realm)return false;
+    if(S.el!=="all"&&d.el!==S.el)return false;
+    if(S.cat!=="all"&&d.cat!==S.cat)return false;
+    if(S.q){const q=S.q;return d.name.includes(q)||d.y.includes(q)||d.theme.includes(q)||d.kws.some(k=>k.includes(q));}
+    return true;
+  });
+}
+function render(){
+  const res=filt();
+  document.getElementById("cnt").textContent="44柱中 "+res.length+"柱 を表示";
+  const g=document.getElementById("grid");
+  if(!res.length){g.innerHTML='<div class="empty">該当する神さまは見つかりませんでした</div>';return;}
+  g.innerHTML=res.map(d=>`<div class="card">
+    <div class="top"><span class="num">No.${d.id}</span><div class="bgs"><span class="bg ${RC[d.realm]}">${d.realm}</span><span class="bg ${EC[d.el]}">${d.el}</span></div></div>
+    <div class="name">${d.name}</div>
+    <div class="yomi">${d.y}</div>
+    <div class="divider"></div>
+    <div class="theme">${d.theme}</div>
+    <div class="cat">${d.cat}</div>
+    <div class="kws">${d.kws.slice(0,4).map(k=>`<span class="kw">${k}</span>`).join("")}</div>
+  </div>`).join("");
+}
+document.getElementById("q").addEventListener("input",e=>{S.q=e.target.value;render();});
+document.getElementById("cat").addEventListener("change",e=>{S.cat=e.target.value;render();});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-g]");
+  if(!b)return;
+  const g=b.dataset.g,v=b.dataset.v;
+  document.querySelectorAll(`[data-g="${g}"]`).forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");
+  S[g]=v;render();
+});
+render();
+</script>
+</body>
+</html>
